@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+      content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
     />
     <title>一页 PageOS · 小纸 Pico 在线烧录</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <link rel="icon" href="cat.svg" />
   </head>
   <body>
@@ -55,8 +55,10 @@
               <li>
                 <strong>准备存储卡</strong>
                 <p>
-                  解压后把 <code>Pico/site/fonts</code> 整个复制到 microSD
-                  根目录。
+                  首次使用请<a class="font" href="fonts.zip" download
+                    >下载字库 ↗</a
+                  >，解压后把 fonts 文件夹复制到 microSD
+                  根目录。已有字库可跳过。
                 </p>
               </li>
               <li>
@@ -66,24 +68,14 @@
             </ol>
           </section>
           <section>
-            <h3>选择固件</h3>
-            <input type="file" id="file" accept=".zip" hidden />
-            <button id="drop">
-              <svg
-                viewBox="0 0 24 24"
-                width="30"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-              >
-                <path
-                  d="M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 16V3M7 8l5-5 5 5"
-                /></svg
-              ><strong id="name">点击选择或拖入固件包</strong
-              ><span id="hint">Pico-v0.1.0-pico.19.zip · 仅在本地处理</span>
-            </button>
+            <h3 id="mode">在线固件</h3>
+            <div class="release">
+              <img src="cat.svg" width="38" alt="" />
+              <div>
+                <strong>PageOS · 小纸 Pico</strong>
+                <p id="info">v0.1.0-pico.19 · 3.2 MB · 自动下载并校验</p>
+              </div>
+            </div>
             <button id="install" disabled>
               <svg
                 width="20"
@@ -95,12 +87,33 @@
                 stroke-linejoin="round"
               >
                 <path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" /></svg
-              >连接设备并烧录
+              ><span id="action">一键在线烧录</span>
             </button>
             <progress id="progress" max="100" hidden></progress>
             <p id="status" role="status">
-              选中串口后立即写入，完成前请勿拔线。
+              选择串口后自动校验并写入，完成前请勿拔线。
             </p>
+            <details id="local">
+              <summary>高级选项 · 本地固件包</summary>
+              <input type="file" id="file" accept=".zip" hidden />
+              <button id="drop">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="30"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 16V3M7 8l5-5 5 5"
+                  /></svg
+                ><strong id="name">点击选择或拖入固件包</strong
+                ><span id="hint">Pico-v0.1.0-pico.19.zip · 仅在本地处理</span>
+              </button>
+              <button id="reset" hidden>切回在线固件</button>
+            </details>
           </section>
         </div>
       </section>
@@ -151,6 +164,6 @@
       </form>
     </dialog>
     <script src="scene.js"></script>
-    <script type="module" src="install.js"></script>
+    <script type="module" src="install.js?v=2"></script>
   </body>
 </html>

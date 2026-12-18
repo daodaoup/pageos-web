@@ -345,3 +345,46 @@ dialog button {
     height: 282px;
   }
 }
+.release {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: #f6f4ff;
+  border-radius: 13px;
+  padding: 22px 20px;
+}
+.release p {
+  color: #655e80;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.font {
+  color: #6345c2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#local {
+  font-size: 13px;
+  color: #68627d;
+  border: 0;
+  padding: 14px 0 0;
+}
+#local summary {
+  line-height: 26px;
+}
+#drop,
+#reset {
+  margin-top: 10px;
+}
+#reset[hidden] {
+  display: none;
+}
+@media (max-width: 480px) {
+  .release {
+    gap: 10px;
+    padding: 14px;
+  }
+  .release img {
+    width: 26px;
+  }
+}

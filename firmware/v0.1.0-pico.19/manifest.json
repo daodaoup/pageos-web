@@ -1,0 +1,35 @@
+{
+  "version": "v0.1.0-pico.19",
+  "chipFamily": "ESP32-S3",
+  "layout": "ota-v1",
+  "parts": [
+    {
+      "offset": 0,
+      "path": "firmware/v0.1.0-pico.19/bootloader.bin",
+      "size": 21232,
+      "sha256": "32b79bce1644bca66376e6374fafbe456c9dce3736cbeefa20953a5d407cf252",
+      "md5": "4b2dd31c62b7c51e259869a49ecde7be"
+    },
+    {
+      "offset": 32768,
+      "path": "firmware/v0.1.0-pico.19/partition-table.bin",
+      "size": 3072,
+      "sha256": "edba9d92e5fc51c706c12f4b4a5d5d23728ba8fb0fbc00be654f1eccef404bda",
+      "md5": "df2ed0060a239f811f1f456d3f0c4a97"
+    },
+    {
+      "offset": 65536,
+      "path": "firmware/v0.1.0-pico.19/Read_Pico.bin",
+      "size": 3308176,
+      "sha256": "0d86280b22d436a6f41587d1acc669d6aaab721ea8711c90071d0adbd8ac92f6",
+      "md5": "05b94ade692c3bb2ac113fab0e3b6e17"
+    },
+    {
+      "offset": 13697024,
+      "path": "firmware/v0.1.0-pico.19/ota_data_initial.bin",
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "md5": "84d04c9d6cc8ef35bf825d51a5277699"
+    }
+  ]
+}

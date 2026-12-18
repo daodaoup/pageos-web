@@ -1,4 +1,7 @@
-if (location.protocol === "http:" && location.hostname === "pageos.motionup.cc") {
+if (
+  location.protocol === "http:" &&
+  location.hostname === "pageos.motionup.cc"
+) {
   const secure = new URL(location.href);
   secure.protocol = "https:";
   location.replace(secure.href);
@@ -35,6 +38,8 @@ async function install() {
     const port = await navigator.serial.requestPort({
       filters: [{ usbVendorId: 0x303a, usbProductId: 0x1001 }],
     });
+    guidance = "固件下载或校验失败，尚未写入。请检查网络后重试。";
+    const parts = localParts ?? (await onlineParts());
     show("正在加载烧录工具…");
     guidance = "加载烧录工具失败，请刷新重试。";
     const { Transport, ESPLoader } = await import("./vendor/esptool.js");
@@ -138,12 +143,14 @@ get("support").textContent = supported
   ? "浏览器支持 Web Serial"
   : "请用电脑 Chrome / Edge 访问 HTTPS 页面";
 get("support").classList.toggle("ok", supported);
-let parts,
+let localParts,
   busy = false;
 function setBusy(value) {
   busy = value;
   drop.disabled = value;
-  button.disabled = value || !supported || !parts;
+  button.disabled = value || !supported;
+  get("reset").disabled = value;
+  updateMode();
 }
 async function hash(data) {
   return Array.from(
@@ -153,7 +160,7 @@ async function hash(data) {
 }
 async function select(file) {
   if (!file || busy) return;
-  parts = null;
+  localParts = null;
   setBusy(true);
   progress.hidden = true;
   show("正在本地校验固件包…");
@@ -175,7 +182,7 @@ async function select(file) {
         files[prefix + "firmware/v0.1.0-pico.19/manifest.json"],
       ),
     );
-    parts = await Promise.all(
+    localParts = await Promise.all(
       manifest.parts.map(async (part) => {
         const data = files[prefix + part.path];
         if (data.length !== part.size || (await hash(data)) !== part.sha256)
@@ -193,7 +200,7 @@ async function select(file) {
   } catch {
     get("name").textContent = "重新选择固件包";
     get("hint").textContent = "Pico-v0.1.0-pico.19.zip";
-    show("校验失败，请选择合集内原始 Pico ZIP 文件。", true);
+    show("校验失败，已切回在线固件。请使用原始 Pico ZIP。", true);
   } finally {
     setBusy(false);
   }
@@ -212,10 +219,82 @@ drop.ondrop = (e) => {
 };
 button.onclick = () => dialog.showModal();
 get("confirm").onclick = () => {
-  if (parts && !busy && supported) install();
+  if (!busy && supported) install();
 };
+const release = {
+  version: "v0.1.0-pico.19",
+  chipFamily: "ESP32-S3",
+  layout: "ota-v1",
+  parts: [
+    {
+      offset: 0,
+      path: "firmware/v0.1.0-pico.19/bootloader.bin",
+      size: 21232,
+      sha256:
+        "32b79bce1644bca66376e6374fafbe456c9dce3736cbeefa20953a5d407cf252",
+      md5: "4b2dd31c62b7c51e259869a49ecde7be",
+    },
+    {
+      offset: 32768,
+      path: "firmware/v0.1.0-pico.19/partition-table.bin",
+      size: 3072,
+      sha256:
+        "edba9d92e5fc51c706c12f4b4a5d5d23728ba8fb0fbc00be654f1eccef404bda",
+      md5: "df2ed0060a239f811f1f456d3f0c4a97",
+    },
+    {
+      offset: 65536,
+      path: "firmware/v0.1.0-pico.19/Read_Pico.bin",
+      size: 3308176,
+      sha256:
+        "0d86280b22d436a6f41587d1acc669d6aaab721ea8711c90071d0adbd8ac92f6",
+      md5: "05b94ade692c3bb2ac113fab0e3b6e17",
+    },
+    {
+      offset: 13697024,
+      path: "firmware/v0.1.0-pico.19/ota_data_initial.bin",
+      size: 8192,
+      sha256:
+        "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      md5: "84d04c9d6cc8ef35bf825d51a5277699",
+    },
+  ],
+};
+async function onlineParts() {
+  show("正在下载并校验固件，请保持连接…");
+  return Promise.all(
+    release.parts.map(async (part) => {
+      const response = await fetch(part.path, {
+        signal: AbortSignal.timeout(90000),
+        cache: "no-cache",
+      });
+      if (!response.ok) throw Error("HTTP " + response.status);
+      const data = new Uint8Array(await response.arrayBuffer());
+      if (data.length !== part.size || (await hash(data)) !== part.sha256)
+        throw Error("Invalid firmware " + part.path);
+      return { ...part, data, address: part.offset };
+    }),
+  );
+}
+function updateMode() {
+  get("mode").textContent = localParts ? "本地固件" : "在线固件";
+  get("info").textContent = localParts
+    ? "v0.1.0-pico.19 · 本地文件已校验"
+    : "v0.1.0-pico.19 · 3.2 MB · 自动下载并校验";
+  get("action").textContent = localParts ? "烧录本地固件" : "一键在线烧录";
+  get("reset").hidden = !localParts;
+}
+get("reset").onclick = () => {
+  localParts = null;
+  updateMode();
+  get("name").textContent = "点击选择或拖入固件包";
+  get("hint").textContent = "Pico-v0.1.0-pico.19.zip · 仅在本地处理";
+  progress.hidden = true;
+  get("local").open = false;
+  show("已切回在线固件，选择串口后自动校验并写入。");
+};
+setBusy(false);
 if (!window.isSecureContext) {
   setBusy(true);
   show("当前连接不安全，请通过 HTTPS 或本机 localhost 打开。", true);
 }
-
