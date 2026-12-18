@@ -1,3 +1,8 @@
+if (location.protocol === "http:" && location.hostname === "pageos.motionup.cc") {
+  const secure = new URL(location.href);
+  secure.protocol = "https:";
+  location.replace(secure.href);
+}
 const button = document.querySelector("#install");
 const status = document.querySelector("#status");
 const progress = document.querySelector("#progress");
@@ -213,3 +218,4 @@ if (!window.isSecureContext) {
   setBusy(true);
   show("当前连接不安全，请通过 HTTPS 或本机 localhost 打开。", true);
 }
+
