@@ -1,28 +1,156 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
-<title>一页 PageOS · 小纸 Pico 在线烧录</title><link rel="stylesheet" href="style.css"><link rel="icon" href="cat.svg"></head>
-<body>
-<header><b><img src="cat.svg" width="34" alt="">PageOS</b><nav><a href="#guide">安装指南</a><a href="https://dot.mindreset.tech/docs" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://github.com/daodaoup/pageos-web" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
-<main>
-<section class="hero"><canvas width="420" height="110" aria-hidden="true"></canvas><div><small>READ PICO　/　16 MB</small><h1>一页 PageOS</h1><p>为小纸 Pico 打造的墨水屏阅读系统</p></div></section>
-<section class="panel">
-<div class="intro"><h2>在线烧录</h2><span class="tag">v0.1.0-pico.19</span><span id="support">正在检测浏览器</span></div>
-<div class="cols"><section><h3>烧录前准备</h3>
-<ol><li><strong>确认设备并备份</strong><p>仅支持 16 MB 的 Read Pico。请先备份书籍、进度和重要数据。</p></li>
-<li><strong>准备存储卡</strong><p>解压后把 <code>Pico/site/fonts</code> 整个复制到 microSD 根目录。</p></li>
-<li><strong>用 USB 数据线连接小纸</strong><p>使用电脑端 Chrome 或 Edge，关闭占用串口的其他程序。</p></li></ol></section>
-<section><h3>选择固件</h3>
-<input type="file" id="file" accept=".zip" hidden>
-<button id="drop"><svg viewBox="0 0 24 24" width="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 16V3M7 8l5-5 5 5"/></svg><strong id="name">点击选择或拖入固件包</strong><span id="hint">Pico-v0.1.0-pico.19.zip · 仅在本地处理</span></button>
-<button id="install" disabled><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg>连接设备并烧录</button>
-<progress id="progress" max="100" hidden></progress><p id="status" role="status">选中串口后立即写入，完成前请勿拔线。</p>
-</section></div></section>
-<section id="guide"><h2>安装指南</h2>
-<details><summary>烧录会清除我的数据吗？</summary><p>本版为社区测试版，尚未完成真机验证。烧录会替换启动程序、分区表和系统，并重置 OTA 启动选择，无法保证保留数据。旧版 Glint 的账号可能继续同步，离线试用前请先退出登录。</p></details>
-<details><summary>找不到串口或安装失败怎么办？</summary><p>请在 HTTPS 或 localhost 下使用桌面 Chrome / Edge。确认 USB 线可以传输数据，关闭其他串口工具，选择 USB JTAG/serial。写入失败请保持连接重试。需要恢复原厂系统时请查阅<a href="https://dot.mindreset.tech/docs/read_0/firmware">厂商固件说明 ↗</a>。</p></details>
-<details><summary>首次开机后如何开始阅读？</summary><p>在「设置 → 字体」确认字库，将 UTF-8 TXT 或 EPUB 放到卡上 books 目录，从本地藏书打开。首次配网请进入「设置 → 无线网络」。第三方账号接入未经授权确认，云端同步尚未实测，建议先离线阅读。</p></details>
-</section></main><footer>一页 PageOS　·　社区测试版<a href="third-party.txt">第三方许可</a></footer>
-<dialog><form method="dialog"><h2>确认烧录小纸 Pico？</h2><p>将替换启动程序、分区表和系统，并重置 OTA 启动选择。本版未经真机验证，可能丢失数据。</p><p>请确认已备份，且设备为 16 MB Read Pico。选中串口后会立即写入。</p><button value="cancel" autofocus>取消</button><button id="confirm" value="yes">已备份，选择串口</button></form></dialog>
-<script src="scene.js"></script><script type="module" src="install.js"></script></body></html>
-
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>一页 PageOS · 小纸 Pico 在线烧录</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="cat.svg" />
+  </head>
+  <body>
+    <header>
+      <b><img src="cat.svg" width="34" alt="" />PageOS</b>
+      <nav>
+        <a href="#guide">安装指南</a
+        ><a
+          href="https://dot.mindreset.tech/docs"
+          target="_blank"
+          rel="noopener"
+          >官方文档 ↗</a
+        ><a
+          href="https://github.com/daodaoup/pageos-web"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <canvas width="420" height="110" aria-hidden="true"></canvas>
+        <div>
+          <small>READ PICO　/　16 MB</small>
+          <h1>一页 PageOS</h1>
+          <p>为小纸 Pico 打造的墨水屏阅读系统</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="intro">
+          <h2>在线烧录</h2>
+          <span class="tag">v0.1.0-pico.19</span
+          ><span id="support">正在检测浏览器</span>
+        </div>
+        <div class="cols">
+          <section>
+            <h3>烧录前准备</h3>
+            <ol>
+              <li>
+                <strong>确认设备并备份</strong>
+                <p>仅支持 16 MB 的 Read Pico。请先备份书籍、进度和重要数据。</p>
+              </li>
+              <li>
+                <strong>准备存储卡</strong>
+                <p>
+                  解压后把 <code>Pico/site/fonts</code> 整个复制到 microSD
+                  根目录。
+                </p>
+              </li>
+              <li>
+                <strong>用 USB 数据线连接小纸</strong>
+                <p>使用电脑端 Chrome 或 Edge，关闭占用串口的其他程序。</p>
+              </li>
+            </ol>
+          </section>
+          <section>
+            <h3>选择固件</h3>
+            <input type="file" id="file" accept=".zip" hidden />
+            <button id="drop">
+              <svg
+                viewBox="0 0 24 24"
+                width="30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 16V3M7 8l5-5 5 5"
+                /></svg
+              ><strong id="name">点击选择或拖入固件包</strong
+              ><span id="hint">Pico-v0.1.0-pico.19.zip · 仅在本地处理</span>
+            </button>
+            <button id="install" disabled>
+              <svg
+                width="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" /></svg
+              >连接设备并烧录
+            </button>
+            <progress id="progress" max="100" hidden></progress>
+            <p id="status" role="status">
+              选中串口后立即写入，完成前请勿拔线。
+            </p>
+          </section>
+        </div>
+      </section>
+      <section id="guide">
+        <h2>安装指南</h2>
+        <details>
+          <summary>烧录会清除我的数据吗？</summary>
+          <p>
+            本版为社区测试版，尚未完成真机验证。烧录会替换启动程序、分区表和系统，并重置
+            OTA 启动选择，无法保证保留数据。旧版 Glint
+            的账号可能继续同步，离线试用前请先退出登录。
+          </p>
+        </details>
+        <details>
+          <summary>找不到串口或安装失败怎么办？</summary>
+          <p>
+            请在 HTTPS 或 localhost 下使用桌面 Chrome / Edge。确认 USB
+            线可以传输数据，关闭其他串口工具，选择 USB
+            JTAG/serial。写入失败请保持连接重试。需要恢复原厂系统时请查阅<a
+              href="https://dot.mindreset.tech/docs/read_0/firmware"
+              >厂商固件说明 ↗</a
+            >。
+          </p>
+        </details>
+        <details>
+          <summary>首次开机后如何开始阅读？</summary>
+          <p>
+            在「设置 → 字体」确认字库，将 UTF-8 TXT 或 EPUB 放到卡上 books
+            目录，从本地藏书打开。首次配网请进入「设置 →
+            无线网络」。第三方账号接入未经授权确认，云端同步尚未实测，建议先离线阅读。
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      一页 PageOS　·　社区测试版<a href="third-party.txt">第三方许可</a>
+    </footer>
+    <dialog>
+      <form method="dialog">
+        <h2>确认烧录小纸 Pico？</h2>
+        <p>
+          将替换启动程序、分区表和系统，并重置 OTA
+          启动选择。本版未经真机验证，可能丢失数据。
+        </p>
+        <p>请确认已备份，且设备为 16 MB Read Pico。选中串口后会立即写入。</p>
+        <button value="cancel" autofocus>取消</button
+        ><button id="confirm" value="yes">已备份，选择串口</button>
+      </form>
+    </dialog>
+    <script src="scene.js"></script>
+    <script type="module" src="install.js"></script>
+  </body>
+</html>
