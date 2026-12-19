@@ -413,3 +413,82 @@ dialog button {
     right: clamp(-76px, calc(50% - 222px), 0px);
   }
 }
+.jump,
+.features svg {
+  color: #b63320;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 4%;
+  padding: 32px 12px 22px;
+}
+.features article {
+  position: relative;
+  padding-left: 36px;
+}
+.features svg {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.features h3 {
+  margin: 0 0 4px;
+}
+.features p,
+.notice {
+  font-size: 14px;
+  color: #635f59;
+  line-height: 1.7;
+}
+.notice {
+  font-size: 13px;
+  margin: 0 12px;
+  padding-top: 15px;
+  border-top: 1px solid #e8e3dc;
+}
+#flash {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 6px 18px;
+  }
+  .features h3 {
+    font-size: 16px;
+    margin-bottom: 1px;
+  }
+  .notice {
+    margin: 0 6px;
+  }
+  nav {
+    gap: 10px;
+  }
+}
+@media (max-width: 405px) {
+  nav a[href="#guide"] {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  nav {
+    gap: 7px;
+    font-size: 11px;
+  }
+  header b {
+    font-size: 16px;
+  }
+}

@@ -8,19 +8,19 @@
       content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
     />
     <title>一页 PageOS · 小纸 Pico 在线烧录</title>
-    <link rel="stylesheet" href="style.css?v=ink1" />
+    <link rel="stylesheet" href="style.css?v=read1" />
     <link rel="icon" href="seal.svg" />
   </head>
   <body>
     <header>
       <b><img src="seal.svg" width="34" alt="" />PageOS</b>
       <nav>
-        <a href="#guide">安装指南</a
+        <a class="jump" href="#flash">在线烧录</a> <a href="#guide">安装指南</a
         ><a
           href="https://dot.mindreset.tech/docs"
           target="_blank"
           rel="noopener"
-          >官方文档 ↗</a
+          >小纸文档 ↗</a
         ><a
           href="https://github.com/daodaoup/pageos-web"
           target="_blank"
@@ -40,10 +40,66 @@
         <div>
           <small>READ PICO　/　16 MB</small>
           <h1>一页 PageOS</h1>
-          <p>为小纸 Pico 打造的墨水屏阅读系统</p>
+          <p>专为微信读书设计的墨水屏阅读系统</p>
         </div>
       </section>
-      <section class="panel">
+      <section class="features" aria-label="系统特色">
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3 4h5v16H3zM8 6h4v14H8zM14 5l4-1 4 15-4 1zM3 8h5M8 16h4"
+            />
+          </svg>
+          <h3>微信读书书架</h3>
+          <p>扫码登录，浏览云端书架，选书下载到小纸。</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M8 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M16 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M6 9h11l-3-3m4 9H7l3 3"
+            />
+          </svg>
+          <h3>跨设备续读</h3>
+          <p>打开同一本书，可从手机上次读到的位置接着读。</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M12 2v12m-5-5 5 5 5-5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"
+            />
+          </svg>
+          <h3>离线阅读</h3>
+          <p>下载后断网也能读，进度保存在小纸上。</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 5h13M9.5 5v14M6 19h7M19 11v8M16.5 11h5M17 19h4" />
+          </svg>
+          <h3>中文排版</h3>
+          <p>可调字号、字重、行距和页边距。自备宋体字库后，可在黑体与宋体之间切换。</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M2 19l8-13 8 13H2zm13-5 3-4 5 9h-5M20 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0"
+            />
+          </svg>
+          <h3>水墨界面</h3>
+          <p>远山、归雁、一叶孤舟。首页显示时间，点「继续阅读」回到书中。</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+          </svg>
+          <h3>本地藏书</h3>
+          <p>把 EPUB 或 UTF-8 编码的 TXT 放进存储卡的 books 目录即可阅读。</p>
+        </article>
+      </section>
+      <p class="notice">
+        PageOS
+        是第三方社区测试版，非微信读书官方产品。账号接入授权尚未确认，跨设备进度与阅读时长同步仍待真机验证。
+      </p>
+      <section class="panel" id="flash">
         <div class="intro">
           <h2>在线烧录</h2>
           <span class="tag">v0.1.0-pico.19</span
