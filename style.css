@@ -5,7 +5,7 @@ body {
   margin: auto;
   width: min(1080px, 91%);
   background: #faf9f6;
-  color: #242234;
+  color: #282724;
   font:
     15px/1.6 Arial,
     "Microsoft YaHei",
@@ -40,7 +40,7 @@ a {
 }
 a:hover,
 details a {
-  color: #6446ca;
+  color: #ac3424;
 }
 h1,
 h2,
@@ -64,7 +64,7 @@ h3 {
   display: flex;
   align-items: center;
   padding: 0 5%;
-  background: #e2ddfd;
+  background: #f9f7ef;
 }
 .hero canvas {
   position: absolute;
@@ -82,7 +82,7 @@ code {
 small {
   letter-spacing: 2px;
   font-weight: bold;
-  color: #584885;
+  color: #a63626;
 }
 h1 {
   font-size: clamp(40px, 5vw, 64px);
@@ -97,28 +97,28 @@ h1 {
 .panel {
   margin: 26px 0 38px;
   background: white;
-  border: 1px solid #e2dfe6;
+  border: 1px solid #e6e0da;
   border-radius: 20px;
   padding: 26px 36px 32px;
-  box-shadow: 0 4px 14px #21193904;
+  box-shadow: 0 4px 14px #38211804;
 }
 .intro {
   gap: 14px;
-  border-bottom: 1px solid #edeaf1;
+  border-bottom: 1px solid #eeeae6;
   padding-bottom: 20px;
   margin-bottom: 25px;
 }
 .tag {
   font-size: 13px;
-  color: #6044b2;
-  background: #f1edff;
+  color: #a42d20;
+  background: #fbece7;
   padding: 3px 10px;
   border-radius: 7px;
 }
 #support {
   margin-left: auto;
   font-size: 13px;
-  color: #615f71;
+  color: #625f59;
 }
 #support:before {
   content: "";
@@ -159,21 +159,21 @@ li:before {
   width: 27px;
   text-align: center;
   line-height: 27px;
-  background: #efebff;
+  background: #fbece7;
   border-radius: 50%;
   font-weight: bold;
-  color: #654cc2;
+  color: #b63523;
 }
 li p,
 #status,
 details p,
 dialog p {
   font-size: 14px;
-  color: #6b6979;
+  color: #69655e;
   margin-top: 4px;
 }
 code {
-  color: #494459;
+  color: #52473f;
 }
 button {
   cursor: pointer;
@@ -189,29 +189,29 @@ button:hover {
 }
 #drop {
   width: 100%;
-  background: #faf9ff;
-  border: 1.5px dashed #b7abe4;
+  background: #fefaf7;
+  border: 1.5px dashed #d49283;
   flex-direction: column;
   min-height: 140px;
   gap: 5px;
-  color: #302c44;
+  color: #362e29;
 }
 #drop svg {
-  color: #7556cc;
+  color: #bd3926;
   margin-bottom: 5px;
 }
 #drop.over {
-  background: #eee8ff;
+  background: #fce5de;
 }
 #hint,
 #status,
 footer {
   font-size: 13px;
-  color: #716e80;
+  color: #706962;
 }
 #install,
 #confirm {
-  background: #6746d4;
+  background: #bd3622;
   color: white;
   gap: 9px;
   font-size: 16px;
@@ -223,7 +223,7 @@ footer {
   height: 52px;
 }
 #install:disabled {
-  background: #8974d6;
+  background: #b78176;
   cursor: not-allowed;
 }
 #status {
@@ -234,7 +234,7 @@ footer {
 }
 progress {
   width: 100%;
-  accent-color: #6746d4;
+  accent-color: #bd3622;
 }
 #guide {
   padding: 0 8px;
@@ -244,7 +244,7 @@ progress {
 }
 details {
   padding: 17px 0;
-  border-bottom: 1px solid #e5e3e6;
+  border-bottom: 1px solid #e8e3dc;
 }
 summary {
   cursor: pointer;
@@ -266,7 +266,7 @@ dialog {
   color: inherit;
 }
 dialog::backdrop {
-  background: #1a163866;
+  background: #251c1866;
 }
 dialog p {
   margin: 14px 0;
@@ -336,12 +336,12 @@ dialog button {
 }
 @media (min-width: 761px) {
   .hero > div {
-    transform: translateY(-22px);
+    transform: translateY(-33px);
   }
 }
 @media (max-width: 760px) {
   .hero {
-    background: #d4cff9;
+    background: #f9f7ef;
     height: 282px;
   }
 }
@@ -349,23 +349,23 @@ dialog button {
   display: flex;
   align-items: center;
   gap: 17px;
-  background: #f6f4ff;
+  background: #fcf4ef;
   border-radius: 13px;
   padding: 22px 20px;
 }
 .release p {
-  color: #655e80;
+  color: #6c574e;
   font-size: 13px;
   margin-top: 4px;
 }
 .font {
-  color: #6345c2;
+  color: #ad3424;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 #local {
   font-size: 13px;
-  color: #68627d;
+  color: #6b6059;
   border: 0;
   padding: 14px 0 0;
 }
@@ -386,5 +386,30 @@ dialog button {
   }
   .release img {
     width: 26px;
+  }
+}
+
+.hero {
+  background: #f9f7ef;
+  color: #1c2b2a;
+}
+.hero canvas {
+  image-rendering: auto;
+}
+.hero small {
+  color: #a43624;
+}
+.hero h1 {
+  font-family: "STSong", "SimSun", serif;
+  letter-spacing: 0;
+}
+.hero > div {
+  transform: none;
+}
+@media (max-width: 760px) {
+  .hero canvas {
+    height: 170px;
+    width: 649px;
+    right: clamp(-76px, calc(50% - 222px), 0px);
   }
 }
